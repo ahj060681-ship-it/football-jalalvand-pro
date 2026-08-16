@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فوتبال جلالوند پرو</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#06110b;
+color:#fff;
+font-family:Tahoma,Arial,sans-serif;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:18px;
+}
+
+.hero{
+background:linear-gradient(135deg,#123d28,#08150e);
+border:1px solid #28583f;
+border-radius:25px;
+padding:28px;
+margin-bottom:15px;
+}
+
+.hero h1{
+margin:10px 0;
+font-size:38px;
+color:#31dc86;
+}
+
+.muted{
+color:#9fb5a8;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-bottom:15px;
+}
+
+.card{
+background:#0d2117;
+border:1px solid #28583f;
+border-radius:20px;
+padding:20px;
+margin-bottom:15px;
+}
+
+.stat{
+background:#10291d;
+border:1px solid #28583f;
+border-radius:16px;
+padding:15px;
+}
+
+.stat b{
+display:block;
+font-size:28px;
+color:#31dc86;
+margin:5px 0;
+}
+
+button{
+border:0;
+border-radius:11px;
+padding:11px 17px;
+background:#172d21;
+color:#fff;
+cursor:pointer;
+}
+
+.primary{
+background:#31dc86;
+color:#052012;
+font-weight:bold;
+}
+
+.tabs{
+display:flex;
+gap:8px;
+overflow:auto;
+margin-bottom:15px;
+}
+
+.tab.active{
+background:#31dc86;
+color:#052012;
+font-weight:bold;
+}
+
+.team-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.team{
+background:#10291d;
+border:1px solid #214b35;
+border-radius:15px;
+padding:14px;
+}
+
+.logo{
+display:inline-flex;
+width:42px;
+height:42px;
+border-radius:12px;
+background:#07150d;
+align-items:center;
+justify-content:center;
+margin-left:8px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #244534;
+text-align:center;
+}
+
+.player-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.player{
+background:#10291d;
+border-radius:15px;
+padding:14px;
+}
+
+.number{
+float:left;
+font-size:28px;
+font-weight:bold;
+color:#31dc86;
+}
+
+.forms{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #315a44;
+background:#07150d;
+color:white;
+margin-bottom:8px;
+}
+
+.full{
+grid-column:1/-1;
+}
+
+@media(max-width:700px){
+
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
+
+.team-grid,
+.forms{
+grid-template-columns:1fr;
+}
+
+.player-grid{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:30px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section class="hero">
+<div class="muted">🏆 لیگ فوتبال جلالوند</div>
+<h1>⚽ فوتبال جلالوند پرو</h1>
+<p class="muted">
+داشبورد حرفه‌ای مدیریت تیم‌ها، بازیکنان و جدول مسابقات
+</p>
+</section>
+
+<section class="cards">
+
+<div class="stat">
+👥
+<b id="teamCount">16</b>
+تیم
+</div>
+
+<div class="stat">
+👤
+<b id="playerCount">0</b>
+بازیکن
+</div>
+
+<div class="stat">
+⚽
+<b>0</b>
+مسابقه
+</div>
+
+<div class="stat">
+🔴
+<b>0</b>
+بازی زنده
+</div>
+
+</section>
+
+
+<section class="card">
+
+<h2>👥 تیم‌های لیگ</h2>
+
+<div class="tabs">
+
+<button class="tab active" onclick="changeGroup('A',this)">
+گروه A
+</button>
+
+<button class="tab" onclick="changeGroup('B',this)">
+گروه B
+</button>
+
+<button class="tab" onclick="changeGroup('C',this)">
+گروه C
+</button>
+
+<button class="tab" onclick="changeGroup('D',this)">
+گروه D
+</button>
+
+</div>
+
+<div id="teamList" class="team-grid"></div>
+
+</section>
+
+
+<section class="card">
+
+<h2>📊 جدول رده‌بندی</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>#</th>
+<th>تیم</th>
+<th>بازی</th>
+<th>برد</th>
+<th>مساوی</th>
+<th>باخت</th>
+<th>امتیاز</th>
+</tr>
+
+</thead>
+
+<tbody id="leagueTable"></tbody>
+
+</table>
+
+</section>
+
+
+<section class="card">
+
+<h2>👤 بازیکنان</h2>
+
+<div id="playerList" class="player-grid">
+
+<div class="muted">
+هنوز بازیکنی ثبت نشده است.
+</div>
+
+</div>
+
+</section>
+
+
+<div class="forms">
+
+
+<section class="card">
+
+<h2>➕ افزودن تیم</h2>
+
+<form onsubmit="addTeam(event)">
+
+<input
+id="teamName"
+placeholder="نام تیم"
+required
+>
+
+<select id="teamGroup">
+
+<option value="A">گروه A</option>
+<option value="B">گروه B</option>
+<option value="C">گروه C</option>
+<option value="D">گروه D</option>
+
+</select>
+
+<button class="primary full">
+افزودن تیم
+</button>
+
+</form>
+
+</section>
+
+
+<section class="card">
+
+<h2>👤 افزودن بازیکن</h2>
+
+<form onsubmit="addPlayer(event)">
+
+<input
+id="playerName"
+placeholder="نام بازیکن"
+required
+>
+
+<input
+id="playerNumber"
+type="number"
+min="1"
+max="99"
+placeholder="شماره پیراهن"
+required
+>
+
+<select id="playerTeam"></select>
+
+<input
+id="playerPosition"
+placeholder="پست بازیکن"
+>
+
+<button class="primary full">
+افزودن بازیکن
+</button>
+
+</form>
+
+</section>
+
+</div>
+
+
+<section class="card">
+
+<h2>⚙️ ویرایش بازیکنان</h2>
+
+<div id="editPlayers"></div>
+
+</section>
+
+</div>
+
+
+<script>
+
+const STORAGE_KEY="jalalvand_pro_v1";
+
+let currentGroup="A";
+
+let data=JSON.parse(
+localStorage.getItem(STORAGE_KEY)
+);
+
+if(!data){
+
+data={
+
+teams:[
+
+["چشمه سرخ","A"],
+["دره بادام","A"],
+["جلالوند","A"],
+["زاگرس","A"],
+
+["سردار","B"],
+["شاهین","B"],
+["آریا","B"],
+["پارس","B"],
+
+["اتحاد","C"],
+["امید","C"],
+["پیشرو","C"],
+["قهرمانان","C"],
+
+["کوثر","D"],
+["مقاومت","D"],
+["پارس نوین","D"],
+["سفیر","D"]
+
+].map(x=>({
+
+name:x[0],
+group:x[1],
+played:0,
+wins:0,
+draws:0,
+losses:0,
+points:0
+
+})),
+
+players:[]
+
+};
+
+save();
+
+}
+
+
+function save(){
+
+localStorage.setItem(
+STORAGE_KEY,
+JSON.stringify(data)
+);
+
+}
+
+
+function changeGroup(group,button){
+
+currentGroup=group;
+
+document
+.querySelectorAll(".tab")
+.forEach(x=>x.classList.remove("active"));
+
+button.classList.add("active");
+
+render();
+
+}
+
+
+function render(){
+
+document.getElementById("teamCount").textContent=
+data.teams.length;
+
+document.getElementById("playerCount").textContent=
+data.players.length;
+
+
+let teams=data.teams.filter(
+team=>team.group===currentGroup
+);
+
+
+document.getElementById("teamList").innerHTML=
+
+teams.map(team=>`
+
+<div class="team">
+
+<span class="logo">⚽</span>
+
+<b>${team.name}</b>
+
+<div class="muted">
+گروه ${team.group}
+<br>
+${team.points} امتیاز
+</div>
+
+</div>
+
+`).join("");
+
+
+document.getElementById("leagueTable").innerHTML=
+
+teams.map((team,index)=>`
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${team.name}</td>
+
+<td>${team.played}</td>
+
+<td>${team.wins}</td>
+
+<td>${team.draws}</td>
+
+<td>${team.losses}</td>
+
+<td>
+<b>${team.points}</b>
+</td>
+
+</tr>
+
+`).join("");
+
+
+document.getElementById("playerTeam").innerHTML=
+
+data.teams.map((team,index)=>`
+
+<option value="${index}">
+${team.name}
+</option>
+
+`).join("");
+
+
+renderPlayers();
+
+}
+
+
+function addTeam(event){
+
+event.preventDefault();
+
+let name=
+document.getElementById("teamName")
+.value.trim();
+
+let group=
+document.getElementById("teamGroup")
+.value;
+
+
+if(data.teams.some(
+team=>team.name===name
+)){
+
+alert("این تیم قبلاً ثبت شده است.");
+
+return;
+
+}
+
+
+data.teams.push({
+
+name:name,
+group:group,
+played:0,
+wins:0,
+draws:0,
+losses:0,
+points:0
+
+});
+
+
+event.target.reset();
+
+save();
+
+render();
+
+alert("تیم با موفقیت اضافه شد.");
+
+}
+
+
+function addPlayer(event){
+
+event.preventDefault();
+
+let name=
+document.getElementById("playerName")
+.value.trim();
+
+let number=
+Number(
+document.getElementById("playerNumber").value
+);
+
+let team=
+Number(
+document.getElementById("playerTeam").value
+);
+
+let position=
+document.getElementById("playerPosition")
+.value.trim();
+
+
+data.players.push({
+
+name:name,
+number:number,
+team:team,
+position:position
+
+});
+
+
+event.target.reset();
+
+save();
+
+render();
+
+alert("بازیکن ثبت شد.");
+
+}
+
+
+function renderPlayers(){
+
+let list=
+document.getElementById("playerList");
+
+let edit=
+document.getElementById("editPlayers");
+
+
+if(data.players.length===0){
+
+list.innerHTML=
+'<div class="muted">هنوز بازیکنی ثبت نشده است.</div>';
+
+edit.innerHTML=
+'<div class="muted">بازیکنی برای ویرایش وجود ندارد.</div>';
+
+return;
+
+}
+
+
+list.innerHTML=
+
+data.players.map((player,index)=>`
+
+<div class="player">
+
+<span class="number">
+${player.number}
+</span>
+
+<b>${player.name}</b>
+
+<div class="muted">
+
+${player.position || "بدون پست"}
+
+<br>
+
+${data.teams[player.team]?.name || ""}
+
+</div>
+
+</div>
+
+`).join("");
+
+
+edit.innerHTML=
+
+data.players.map((player,index)=>`
+
+<div class="player">
+
+<b>${player.name}</b>
+
+<br><br>
+
+<input
+id="editNumber${index}"
+type="number"
+min="1"
+max="99"
+value="${player.number}"
+>
+
+<select id="editTeam${index}">
+
+${data.teams.map((team,t)=>`
+
+<option
+value="${t}"
+${player.team===t?"selected":""}
+>
+
+${team.name}
+
+</option>
+
+`).join("")}
+
+</select>
+
+<input
+id="editPosition${index}"
+value="${player.position || ""}"
+placeholder="پست"
+>
+
+<button
+class="primary"
+onclick="updatePlayer(${index})"
+>
+
+💾 ذخیره تغییرات
+
+</button>
+
+</div>
+
+`).join("");
+
+}
+
+
+function updatePlayer(index){
+
+data.players[index].number=
+
+Number(
+document.getElementById(
+"editNumber"+index
+).value
+);
+
+
+data.players[index].team=
+
+Number(
+document.getElementById(
+"editTeam"+index
+).value
+);
+
+
+data.players[index].position=
+
+document.getElementById(
+"editPosition"+index
+).value;
+
+
+save();
+
+render();
+
+alert("اطلاعات بازیکن به‌روزرسانی شد.");
+
+}
+
+
+render();
+
+</script>
+
+</body>
+</html>
